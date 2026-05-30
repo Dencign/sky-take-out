@@ -110,4 +110,27 @@ public class EmployeeController {
         employeeService.updateStatus(status, id);
         return Result.success();
     }
+
+    /**
+     * 根据id查询员工
+     * @param id 员工id
+     * @return
+     */
+    @GetMapping("/{id}")
+    public Result<Employee> findById(@PathVariable Long id) {
+        Employee employee = employeeService.getById(id);
+        return Result.success(employee);
+    }
+
+    /**
+     * 编辑员工信息
+     * @param employeeDTO
+     * @return
+     */
+    @PutMapping
+    public Result update(@RequestBody EmployeeDTO employeeDTO) {
+        log.info("编辑员工信息{}",  employeeDTO);
+        employeeService.update(employeeDTO);
+        return Result.success();
+    }
 }
