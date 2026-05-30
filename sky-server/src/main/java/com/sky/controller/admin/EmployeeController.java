@@ -96,4 +96,18 @@ public class EmployeeController {
         PageResult emps = employeeService.findAll(employeePageQueryDTO);
         return Result.success(emps);
     }
+
+    /**
+     * 启用、禁用员工账号
+     * @param status 状态 1为开启 0为禁用
+     * @param id 员工id
+     * @return
+     */
+    @PostMapping("/status/{status}")
+    public Result<String> updateStatus(@PathVariable Integer status,
+                                       @RequestParam Long id
+                                       ) {
+        employeeService.updateStatus(status, id);
+        return Result.success();
+    }
 }

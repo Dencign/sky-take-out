@@ -27,4 +27,11 @@ public interface EmployeeService {
      * @param
      */
     PageResult findAll(EmployeePageQueryDTO employeePageQueryDTO);
+
+    /**
+     * 启用、禁用员工账号
+     * @param status 状态 1为开启 0为禁用
+     * @param id 员工id
+     */
+    void updateStatus(Integer status, Long id);
 }

@@ -32,4 +32,10 @@ public interface EmployeeMapper {
      * @return 查询到的员工信息列表
      */
     List<Employee> list(EmployeePageQueryDTO employeePageQueryDTO);
+
+    /**
+     * 更新员工账号信息
+     * @param employee 用户信息
+     */
+    void update(Employee employee);
 }

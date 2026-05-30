@@ -105,4 +105,19 @@ public class EmployeeServiceImpl implements EmployeeService {
         Page<Employee> p = (Page<Employee>) empList;
         return new PageResult(p.getTotal(), p.getResult());
     }
+
+    /**
+     * 启用、禁用员工账号
+     * @param status 状态 1为开启 0为禁用
+     * @param id 员工id
+     * @return
+     */
+    @Override
+    public void updateStatus(Integer status, Long id) {
+        Employee emp = Employee.builder()
+                .status(status)
+                .id(id)
+                .build();
+        employeeMapper.update(emp);
+    }
 }
