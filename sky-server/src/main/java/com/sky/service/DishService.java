@@ -21,7 +21,7 @@ public interface DishService {
      * @param id 菜品id
      * @return
      */
-    DishVO findById(Long id);
+    DishVO findByIdWithFlavors(Long id);
 
     /**
      * 菜品分页查询
@@ -34,4 +34,16 @@ public interface DishService {
      * @param ids
      */
     void deleteBatch(List<Long> ids);
+
+    /**
+     * 修改菜品
+     */
+    void update(DishDTO dishDto);
+
+    /**
+     * 修改菜品状态
+     * @param id
+     * @param status
+     */
+    void updateStatus(Long id, Integer status);
 }

@@ -44,7 +44,7 @@ public class DishController {
     @GetMapping("/{id}")
     public Result<DishVO> findById(@PathVariable Long id) {
         log.info("查找id为{}的菜品", id);
-        DishVO dishVo = dishService.findById(id);
+        DishVO dishVo = dishService.findByIdWithFlavors(id);
         return Result.success(dishVo);
     }
 
@@ -63,7 +63,28 @@ public class DishController {
      */
     @DeleteMapping
     public Result<String> deleteBatch(@RequestParam List<Long> ids) {
+        log.info("菜品批量删除");
         dishService.deleteBatch(ids);
+        return Result.success();
+    }
+
+    /**
+     * 修改菜品
+     */
+    @PutMapping
+    public Result<String> update(@RequestBody DishDTO dishDto) {
+        log.info("修改菜品");
+        dishService.update(dishDto);
+        return Result.success();
+    }
+
+    /**
+     * 菜品起售和停售
+     */
+    @PostMapping("status/{status}")
+    public Result<String> updateStatus(@RequestParam Long id, @PathVariable Integer status) {
+        log.info("修改菜单状态");
+        dishService.updateStatus(id, status);
         return Result.success();
     }
 }
