@@ -5,6 +5,7 @@ import com.aliyun.oss.OSS;
 import com.aliyun.oss.OSSClientBuilder;
 import com.aliyun.oss.OSSException;
 import com.sky.properties.AliOssProperties;
+import jakarta.annotation.PostConstruct;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.extern.slf4j.Slf4j;
@@ -27,6 +28,14 @@ public class AliOssUtil {
     private String accessKeySecret;
     private String bucketName;
 
+    @PostConstruct  // 在依赖注入完成后执行
+    public void init() {
+        this.endpoint = aliOssProperties.getEndpoint();
+        this.accessKeyId = aliOssProperties.getAccessKeyId();
+        this.accessKeySecret = aliOssProperties.getAccessKeySecret();
+        this.bucketName = aliOssProperties.getBucketName();
+    }
+
     /**
      * 文件上传
      *
@@ -35,11 +44,6 @@ public class AliOssUtil {
      * @return
      */
     public String upload(byte[] bytes, String objectName) {
-        endpoint = aliOssProperties.getEndpoint();
-        accessKeyId = aliOssProperties.getAccessKeyId();
-        accessKeySecret = aliOssProperties.getAccessKeySecret();
-        bucketName = aliOssProperties.getBucketName();
-
         // 创建OSSClient实例。
         OSS ossClient = new OSSClientBuilder().build(endpoint, accessKeyId, accessKeySecret);
 
