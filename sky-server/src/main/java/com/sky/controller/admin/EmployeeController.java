@@ -21,6 +21,7 @@ import java.util.Map;
 
 /**
  * 员工管理
+ * @module 管理
  */
 @RestController
 @RequestMapping("/admin/employee")

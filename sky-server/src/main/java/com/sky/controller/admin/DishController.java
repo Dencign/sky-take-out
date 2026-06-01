@@ -17,6 +17,7 @@ import java.util.List;
 
 /**
  * 菜品管理
+ * @module 管理
  */
 @RestController
 @RequestMapping("/admin/dish")

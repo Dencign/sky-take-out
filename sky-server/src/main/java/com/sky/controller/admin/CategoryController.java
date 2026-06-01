@@ -15,6 +15,7 @@ import java.util.List;
 
 /**
  * 分类管理
+ * @module 管理
  */
 @RestController
 @RequestMapping("/admin/category")

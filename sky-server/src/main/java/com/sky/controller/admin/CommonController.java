@@ -16,6 +16,7 @@ import java.util.UUID;
 
 /**
  * 通用接口
+ * @module 管理
  */
 @RestController
 @RequestMapping("/admin/common")
