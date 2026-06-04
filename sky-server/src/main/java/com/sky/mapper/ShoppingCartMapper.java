@@ -35,7 +35,7 @@ public interface ShoppingCartMapper {
      * @return
      */
     @Select("SELECT * from shopping_cart where user_id = #{userId}")
-    List<ShoppingCart> listAllById(Long userId);
+    List<ShoppingCart> listAllByUserId(Long userId);
 
     /**
      * 清空购物车

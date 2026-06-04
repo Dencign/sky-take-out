@@ -10,6 +10,10 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+/**
+ * 购物车接口
+ * @module 用户
+ */
 @RestController
 @RequestMapping("user/shoppingCart")
 @Slf4j

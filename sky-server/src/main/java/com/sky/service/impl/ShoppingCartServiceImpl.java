@@ -13,7 +13,6 @@ import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -76,7 +75,7 @@ public class ShoppingCartServiceImpl implements ShoppingCartService {
      */
     @Override
     public List<ShoppingCart> list() {
-        return shoppingCartMapper.listAllById(BaseContext.getCurrentId());
+        return shoppingCartMapper.listAllByUserId(BaseContext.getCurrentId());
     }
 
     @Override
