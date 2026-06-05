@@ -1,5 +1,6 @@
 package com.sky.mapper;
 
+import com.github.pagehelper.Page;
 import com.sky.entity.Orders;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Select;
@@ -25,4 +26,19 @@ public interface OrderMapper {
      * @param orders
      */
     void update(Orders orders);
+
+    /**
+     * 通过用户id查找
+     * @param orders
+     * @return
+     */
+    Page<Orders> findByUserId(Orders orders);
+
+    /**
+     * 通过id查询
+     * @param id
+     * @return
+     */
+    @Select("SELECT * from orders where id = #{id}")
+    Orders getById(Long id);
 }

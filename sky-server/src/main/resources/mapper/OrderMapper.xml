@@ -28,4 +28,13 @@
     </set>
     where id = #{id}
     </update>
+
+    <select id="findByUserId" resultType="orders">
+        select * from orders
+        <where>
+            <if test="userId != null">and user_id = #{userId}</if>
+            <if test="status != null">and status = #{status}</if>
+        </where>
+        order by order_time desc
+    </select>
 </mapper>

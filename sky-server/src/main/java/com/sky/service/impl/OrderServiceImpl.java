@@ -1,8 +1,11 @@
 package com.sky.service.impl;
 
 import com.alibaba.fastjson.JSONObject;
+import com.github.pagehelper.Page;
+import com.github.pagehelper.PageHelper;
 import com.sky.constant.MessageConstant;
 import com.sky.context.BaseContext;
+import com.sky.dto.OrdersPageQueryDTO;
 import com.sky.dto.OrdersPaymentDTO;
 import com.sky.dto.OrdersSubmitDTO;
 import com.sky.entity.*;
@@ -10,10 +13,12 @@ import com.sky.exception.AddressBookBusinessException;
 import com.sky.exception.OrderBusinessException;
 import com.sky.exception.ShoppingCartBusinessException;
 import com.sky.mapper.*;
+import com.sky.result.PageResult;
 import com.sky.service.OrderService;
 import com.sky.utils.WeChatPayUtil;
 import com.sky.vo.OrderPaymentVO;
 import com.sky.vo.OrderSubmitVO;
+import com.sky.vo.OrderVO;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -21,7 +26,9 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 @Service
 public class OrderServiceImpl implements OrderService {
@@ -137,5 +144,91 @@ public class OrderServiceImpl implements OrderService {
                 .build();
 
         orderMapper.update(orders);
+    }
+
+    /**
+     * 查询历史订单
+     * @param ordersPageQueryDTO
+     */
+    @Override
+    public PageResult gethistoryOrders(OrdersPageQueryDTO ordersPageQueryDTO) {
+        //设置分页
+        PageHelper.startPage(ordersPageQueryDTO.getPage(), ordersPageQueryDTO.getPageSize());
+        //执行查询
+        Orders orders = Orders.builder().userId(BaseContext.getCurrentId()).status(ordersPageQueryDTO.getStatus()).build();
+        Page<Orders> ordersList = orderMapper.findByUserId(orders);
+        //拼接菜品信息
+        List<OrderVO> list = new ArrayList();
+        for (Orders order: ordersList.getResult()) {
+            List<OrderDetail> orderDetailList = orderDetailMapper.getByOrderId(order.getId());
+            OrderVO orderVO = new OrderVO();
+            BeanUtils.copyProperties(order, orderVO);
+            orderVO.setOrderDetailList(orderDetailList);
+            list.add(orderVO);
+        }
+        //筛选结果
+        return new PageResult(ordersList.getTotal(), list);
+    }
+
+    @Override
+    public OrderVO getById(Long id) {
+        OrderVO orderVO = new OrderVO();
+        Orders order = orderMapper.getById(id);
+        List<OrderDetail> orderDetailList = orderDetailMapper.getByOrderId(id);
+
+        BeanUtils.copyProperties(order, orderVO);
+        orderVO.setOrderDetailList(orderDetailList);
+        return orderVO;
+    }
+
+    @Override
+    public void cancel(Long id) {
+        //先见检查订单
+        Orders order = orderMapper.getById(id);
+        //根据当前状态判断
+        Integer status = order.getStatus();
+        if (status > 2) {
+            throw new OrderBusinessException("订单无法取消");
+        }
+
+        Orders orders = new Orders();
+        orders.setId(id);
+
+        // 订单处于待接单状态下取消，需要进行退款
+        if (order.getStatus().equals(Orders.TO_BE_CONFIRMED)) {
+            //调用微信支付退款接口
+            //  weChatPayUtil.refund(
+            //          ordersDB.getNumber(), //商户订单号
+            //          ordersDB.getNumber(), //商户退款单号
+            //          new BigDecimal(0.01),//退款金额，单位 元
+            //          new BigDecimal(0.01));//原订单金额
+
+            //支付状态修改为 退款
+            orders.setPayStatus(Orders.REFUND);
+        }
+
+        orders.setStatus(Orders.CANCELLED);
+        orders.setCancelReason("用户取消");
+        orders.setCancelTime(LocalDateTime.now());
+        orderMapper.update(orders);
+
+    }
+
+    /**
+     * 再来一单
+     * @param id
+     */
+    @Transactional
+    @Override
+    public void repetition(Long id) {
+        Long userId = BaseContext.getCurrentId();
+        //获得当前订单详细信息插回购物车
+        List<OrderDetail> orderDetailList = orderDetailMapper.getByOrderId(id);
+        for (OrderDetail orderDetail : orderDetailList) {
+            ShoppingCart cart = new ShoppingCart();
+            cart.setUserId(userId);
+            BeanUtils.copyProperties(orderDetail, cart);
+            shoppingCartMapper.insert(cart);
+        }
     }
 }
