@@ -3,9 +3,13 @@ package com.sky.service;
 
 import com.sky.dto.DishDTO;
 import com.sky.dto.DishPageQueryDTO;
+import com.sky.dto.OrdersCancelDTO;
+import com.sky.dto.OrdersPageQueryDTO;
 import com.sky.entity.Dish;
 import com.sky.result.PageResult;
 import com.sky.vo.DishVO;
+import com.sky.vo.OrderStatisticsVO;
+import com.sky.vo.OrderVO;
 
 import java.util.List;
 
@@ -60,4 +64,6 @@ public interface DishService {
      * @return
     */
     List<Dish> list(Long categoryId);
+
+
 }

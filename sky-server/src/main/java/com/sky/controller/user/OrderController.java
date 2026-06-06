@@ -18,7 +18,7 @@ import org.springframework.web.bind.annotation.*;
  * 用户订单接口
  * @module 用户
  */
-@RestController
+@RestController("UserOrderController")
 @RequestMapping("user/order")
 @Slf4j
 public class OrderController {
@@ -61,6 +61,7 @@ public class OrderController {
      */
     @GetMapping("/historyOrders")
     public Result<PageResult> historyOrders(OrdersPageQueryDTO ordersPageQueryDTO) {
+        log.info("用户查询历史订单");
         PageResult pageResult = orderService.gethistoryOrders(ordersPageQueryDTO);
         return Result.success(pageResult);
     }
@@ -70,6 +71,7 @@ public class OrderController {
      */
     @GetMapping("orderDetail/{id}")
     public Result<OrderVO> orderDetail(@PathVariable Long id) {
+        log.info("用户查询id为{}的订单详情", id);
         OrderVO order = orderService.getById(id);
         return Result.success(order);
     }
@@ -79,6 +81,7 @@ public class OrderController {
      */
     @PutMapping("/cancel/{id}")
     public Result<String> cancel(@PathVariable Long id) {
+        log.info("用户取消id为{}的订单", id);
         orderService.cancel(id);
         return Result.success();
     }
@@ -86,8 +89,9 @@ public class OrderController {
     /**
      * 再来一单
      */
-    @PostMapping("order/repetition/{id}")
+    @PostMapping("/repetition/{id}")
     public Result<String> repetition(@PathVariable Long id) {
+        log.info("用户请求再来一次id为{}的订单", id);
         orderService.repetition(id);
         return Result.success();
     }

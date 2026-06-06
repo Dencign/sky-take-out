@@ -1,9 +1,14 @@
 package com.sky.mapper;
 
 import com.github.pagehelper.Page;
+import com.sky.dto.OrdersPageQueryDTO;
 import com.sky.entity.Orders;
+import com.sky.vo.OrderVO;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Select;
+import org.apache.ibatis.annotations.Update;
+
+import java.util.List;
 
 @Mapper
 public interface OrderMapper {
@@ -32,7 +37,7 @@ public interface OrderMapper {
      * @param orders
      * @return
      */
-    Page<Orders> findByUserId(Orders orders);
+    Page<Orders> findByUserIdOrStatus(Orders orders);
 
     /**
      * 通过id查询
@@ -41,4 +46,26 @@ public interface OrderMapper {
      */
     @Select("SELECT * from orders where id = #{id}")
     Orders getById(Long id);
+
+    /**
+     * 条件分页查询
+     * @param ordersPageQueryDTO
+     * @return
+     */
+    Page<OrderVO> select(OrdersPageQueryDTO ordersPageQueryDTO);
+
+    /**
+     * 接单
+     * @param orders
+     */
+    @Update("update orders set status = #{status} where id = #{id}")
+    void updateStatus(Orders orders);
+
+    /**
+     * 判断是否用户超时
+     * @param orders
+     * @return
+     */
+    @Select("SELECT * from orders where status = #{status} and order_time < #{orderTime}")
+    List<Orders> getByStatusAndOrderTime(Orders orders);
 }

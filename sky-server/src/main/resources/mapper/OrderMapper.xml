@@ -29,7 +29,7 @@
     where id = #{id}
     </update>
 
-    <select id="findByUserId" resultType="orders">
+    <select id="findByUserIdOrStatus" resultType="orders">
         select * from orders
         <where>
             <if test="userId != null">and user_id = #{userId}</if>
@@ -37,4 +37,16 @@
         </where>
         order by order_time desc
     </select>
+
+    <select id="select" resultType="com.sky.vo.OrderVO">
+        select * from orders
+        <where>
+            <if test="beginTime != null">and begin_time >= #{beginTime}</if>
+            <if test="endTime != null">and #{endTime} >= end_time</if>
+            <if test="phone != null">and phone = #{phone}</if>
+            <if test="status != null">status = #{status}</if>
+        </where>
+        order by order_time
+    </select>
+
 </mapper>

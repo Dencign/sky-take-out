@@ -22,4 +22,12 @@ public interface OrderDetailMapper {
      */
     @Select("SELECT * from order_detail where order_id = #{orderId}")
     List<OrderDetail> getByOrderId(Long orderId);
+
+    /**
+     * 根据状态查询
+     * @param Status 状态
+     * @return
+     */
+    @Select("SELECT COUNT(*) from orders where status = #{Status}")
+    Integer getByStatus(Integer Status);
 }
