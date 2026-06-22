@@ -5,4 +5,4 @@
 *Test.java
 **/test/
 application-dev.yml
-.vscode/settings.json
+.vscode/*
