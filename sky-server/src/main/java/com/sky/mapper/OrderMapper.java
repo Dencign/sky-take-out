@@ -8,6 +8,9 @@ import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Select;
 import org.apache.ibatis.annotations.Update;
 
+import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Mapper
@@ -68,4 +71,10 @@ public interface OrderMapper {
      */
     @Select("SELECT * from orders where status = #{status} and order_time < #{orderTime}")
     List<Orders> getByStatusAndOrderTime(Orders orders);
+
+    /**
+     * 根据日期查询当日营业额
+     * @param
+     */
+    Double getAmountByDay(LocalDateTime beginTime, LocalDateTime endTime);
 }
