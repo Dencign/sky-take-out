@@ -3,6 +3,7 @@ package com.sky.controller.admin;
 import com.sky.result.Result;
 import com.sky.service.ReportService;
 import com.sky.vo.TurnoverReportVO;
+import com.sky.vo.UserReportVO;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -26,8 +27,18 @@ public class ReportController {
     public Result<TurnoverReportVO> turnoverStatistics(
             @RequestParam @DateTimeFormat(pattern = "yyyy-MM-dd") LocalDate begin,
             @RequestParam @DateTimeFormat(pattern = "yyyy-MM-dd") LocalDate end) {
+        log.info("营业额统计{},{}", begin, end);
         TurnoverReportVO TRVO= reportService.getTurnoverStatistics(begin, end);
         return Result.success(TRVO);
+    }
+
+    @GetMapping("/userStatistics")
+    public Result<UserReportVO> userStatistics(
+            @RequestParam @DateTimeFormat(pattern = "yyyy-MM-dd") LocalDate begin,
+            @RequestParam @DateTimeFormat(pattern = "yyyy-MM-dd") LocalDate end) {
+        log.info("用户统计{},{}", begin, end);
+        UserReportVO userStatistics = reportService.getUserStatistics(begin, end);
+        return Result.success(userStatistics);
     }
 
 }

@@ -5,6 +5,8 @@ import org.apache.ibatis.annotations.Insert;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Select;
 
+import java.time.LocalDateTime;
+
 @Mapper
 public interface UserMapper {
 
@@ -29,4 +31,12 @@ public interface UserMapper {
      */
     @Select("SELECT * from user where id = #{id}")
     User getById(Long userId);
+
+    /**
+     * 根据日期查询之前注册的人
+     * @param endTime
+     * @return
+     */
+    @Select("SELECT count(*) from user where create_time < #{endTime}")
+    Integer getByEndTime(LocalDateTime endTime);
 }
